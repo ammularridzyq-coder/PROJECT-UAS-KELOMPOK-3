@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 #include <iomanip>
+#include <limits>
+
 using namespace std;
 
 struct Tiket {
@@ -316,24 +318,11 @@ void bubbleSort(Tiket arr[], int n) {
 class SistemTiket {
 private:
     LinkedList list;
-    Queue riwayat;
+    QueueRiwayat riwayat;
     Queue queue;
     BST bst;
 
     int nextId = 1;
-
-    int inputAngka() {
-        int x;
-
-        while (!(cin >> x)) {
-            cin.clear();
-            cin.ignore(1000, '\n');
-
-            cout << "Input harus angka! Masukkan lagi: ";
-        }
-
-        return x;
-    }
 
 public:
     void tambah() {
@@ -342,18 +331,21 @@ public:
         t.id = nextId++;
         t.status = "Aktif";
 
-        cin.ignore();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         cout << "\n========================================\n";
         cout << "          INPUT DATA TIKET              \n";
         cout << "========================================\n";
 
-        cout << "Nama Pemesan : ";
-        getline(cin, t.nama);
-
-        while (t.nama.empty()) {
-            cout << "Nama tidak boleh kosong: ";
+        while (true) {
+            cout << "Nama Pemesan : ";
             getline(cin, t.nama);
+
+            if (t.nama.empty()) {
+                cout << "Nama tidak boleh kosong!\n";
+            } else {
+                break;
+            }
         }
 
         cout << "\nKategori Tiket\n";
@@ -362,11 +354,24 @@ public:
         cout << "3. VVIP    - Rp750000\n";
         cout << "Pilih      : ";
 
-        int pilih = inputAngka();
+        int pilih;
 
-        while (pilih < 1 || pilih > 3) {
-            cout << "Pilihan tidak valid! Pilih lagi: ";
-            pilih = inputAngka();
+        while (true) {
+            if (!(cin >> pilih)) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                cout << "Input harus angka! Pilih lagi: ";
+            }
+            else if (pilih < 1 || pilih > 3) {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                cout << "Pilihan tidak valid! Pilih lagi: ";
+            }
+            else {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
         }
 
         if (pilih == 1) {
@@ -416,7 +421,24 @@ public:
         int id;
 
         cout << "\nMasukkan ID yang dihapus : ";
-        id = inputAngka();
+
+        while (true) {
+            if (!(cin >> id)) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                cout << "Input harus angka! Masukkan lagi: ";
+            }
+            else if (id <= 0) {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                cout << "ID tidak valid! Masukkan lagi: ";
+            }
+            else {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
+        }
 
         if (list.hapus(id)) {
             cout << "\n========================================\n";
@@ -431,7 +453,24 @@ public:
         int id;
 
         cout << "\nMasukkan ID yang dicari : ";
-        id = inputAngka();
+
+        while (true) {
+            if (!(cin >> id)) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                cout << "Input harus angka! Masukkan lagi: ";
+            }
+            else if (id <= 0) {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                cout << "ID tidak valid! Masukkan lagi: ";
+            }
+            else {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
+        }
 
         BSTNode* hasil = bst.search(id);
 
@@ -534,7 +573,7 @@ int main() {
         cout << "================================================\n";
         cout << " 1. Tambah Tiket                                \n";
         cout << " 2. Proses Antrian Tiket                        \n";
-        cout << " 3P. Tampil Tiket                                \n";
+        cout << " 3. Tampil Tiket                                \n";
         cout << " 4. Hapus Tiket                                 \n";
         cout << " 5. Searching                                   \n";
         cout << " 6. Sorting                                     \n";
@@ -546,11 +585,22 @@ int main() {
         cout << "================================================\n";
         cout << "Pilih Menu : ";
 
-        while (!(cin >> pilih)) {
-            cin.clear();
-            cin.ignore(1000, '\n');
+        while (true) {
+            if (!(cin >> pilih)) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-            cout << "Input harus angka! Masukkan lagi: ";
+                cout << "Input harus angka! Masukkan lagi: ";
+            }
+            else if (pilih < 0 || pilih > 10) {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+                cout << "Menu tidak valid! Masukkan lagi: ";
+            }
+            else {
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
         }
 
         switch (pilih) {
